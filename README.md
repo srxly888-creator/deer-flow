@@ -124,9 +124,22 @@ DeerFlow has newly integrated the intelligent search and crawling toolset indepe
        api_key: $OPENAI_API_KEY
        use_responses_api: true
        output_version: responses/v1
+
+     - name: avian-glm-5
+       display_name: GLM-5 (Avian)
+       use: langchain_openai:ChatOpenAI
+       model: z-ai/glm-5
+       api_key: $AVIAN_API_KEY
+       base_url: https://api.avian.io/v1
+       max_tokens: 8192
+       temperature: 0.4
+       supports_thinking: true
+       supports_vision: true
    ```
 
    OpenRouter and similar OpenAI-compatible gateways should be configured with `langchain_openai:ChatOpenAI` plus `base_url`. If you prefer a provider-specific environment variable name, point `api_key` at that variable explicitly (for example `api_key: $OPENROUTER_API_KEY`).
+
+   For a China-first setup, the Avian block above matches the default `config.example.yaml` in this branch and gives you a copy-paste starting point for GLM-5.
 
    To route OpenAI models through `/v1/responses`, keep using `langchain_openai:ChatOpenAI` and set `use_responses_api: true` with `output_version: responses/v1`.
 

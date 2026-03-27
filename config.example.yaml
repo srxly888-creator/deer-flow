@@ -69,6 +69,18 @@ models:
   #   output_version: responses/v1
   #   supports_vision: true
 
+  # Example: Avian (OpenAI-compatible, China-first default for this branch)
+  # - name: avian-glm-5
+  #   display_name: GLM-5 (Avian)
+  #   use: langchain_openai:ChatOpenAI
+  #   model: z-ai/glm-5
+  #   api_key: $AVIAN_API_KEY
+  #   base_url: https://api.avian.io/v1
+  #   max_tokens: 8192
+  #   temperature: 0.4
+  #   supports_thinking: true
+  #   supports_vision: true
+
   # Example: Anthropic Claude model
   # - name: claude-3-5-sonnet
   #   display_name: Claude 3.5 Sonnet
