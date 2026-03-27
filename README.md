@@ -61,6 +61,7 @@ DeerFlow has newly integrated the intelligent search and crawling toolset indepe
   - [Core Features](#core-features)
     - [Skills \& Tools](#skills--tools)
       - [Claude Code Integration](#claude-code-integration)
+      - [OpenClaw Integration](#openclaw-integration)
     - [Sub-Agents](#sub-agents)
     - [Sandbox \& File System](#sandbox--file-system)
     - [Context Engineering](#context-engineering)
@@ -446,6 +447,17 @@ DEERFLOW_LANGGRAPH_URL=http://localhost:2026/api/langgraph  # LangGraph API
 ```
 
 See [`skills/public/claude-to-deerflow/SKILL.md`](skills/public/claude-to-deerflow/SKILL.md) for the full API reference.
+
+#### OpenClaw Integration
+
+OpenClaw can talk to DeerFlow through the same HTTP API by wrapping it as a thin workspace skill. If you already have the `claude-to-deerflow` skill, you can reuse the same request flow and environment variables.
+
+**Minimal setup**:
+- Export `DEERFLOW_URL`, `DEERFLOW_GATEWAY_URL`, and `DEERFLOW_LANGGRAPH_URL`
+- Call `/health`, `/api/models`, `/api/skills`, and `/threads/<thread_id>/runs/stream`
+- Trigger the wrapper from OpenClaw as a local skill
+
+No DeerFlow code changes are required.
 
 ### Sub-Agents
 
